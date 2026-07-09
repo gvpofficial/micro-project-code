@@ -1,7 +1,7 @@
 import streamlit as st
 from google import genai
 
-api_key="AQ.Ab8RN6LLglMDKYqzows-ggJJY_vjYb78NsyOdStqvrZDXHZRhQ"
+api_key="Your-api-key"
 
 #authenticating with Google AI
 client = genai.Client(api_key=api_key)
