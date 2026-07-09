@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "gradeprediction",
+			"path": "../../mljourney/gradeprediction"
+		},
+		{
+			"name": "workshop_practice",
+			"path": ".."
+		}
+	],
+	"settings": {}
+}
