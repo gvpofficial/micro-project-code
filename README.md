@@ -1,6 +1,6 @@
 # Micro Project Code Repository
 
-Welcome to the **Micro Project Code Repository**. This is a collection of interactive web applications and machine learning demos built primarily using Python, Streamlit, and the Google GenAI SDK. These projects demonstrate a wide range of functionalities—from basic utility calculators and classic logic games to state-of-the-art AI-powered tools like resume analysis and personalized nutrition planners.
+Welcome to the **Micro Project Code Repository**. This is a collection of interactive web applications, desktop GUI utilities, and machine learning demos built primarily using Python, Streamlit, Tkinter, and the Google GenAI SDK. These projects demonstrate a wide range of functionalities—from basic utility calculators and classic logic games to state-of-the-art AI-powered tools like resume analysis and personalized nutrition planners.
 
 ---
 
@@ -8,7 +8,7 @@ Welcome to the **Micro Project Code Repository**. This is a collection of intera
 
 Below is a quick overview of the applications contained in this repository:
 
-| Project Directory | Core Technology | Description |
+| Project / File | Interface & Core Technology | Description |
 | :--- | :--- | :--- |
 | 🧮 [calculator](./calculator) | Streamlit, Python | Simple arithmetic calculators with single-page and tabbed layouts. |
 | 💬 [chatapp](./chatapp) | Streamlit, Gemini API (`google-genai`) | A conversational chatbot using the standard Gemini 2.5 Flash model. |
@@ -17,6 +17,9 @@ Below is a quick overview of the applications contained in this repository:
 | 🍎 [nutrition_planner](./nutrition_planner) | Streamlit, Gemini API (`google-genai`) | Calorie calculation and Kerala-cuisine weekly diet planning agent. |
 | 📄 [resume_analyzer](./resume_analyzer) | Streamlit, PyPDF2, Gemini API | An ATS resume compatibility grader and improvement recommender. |
 | 🚀 [simple_gemnini_app](./simple_gemnini_app) | Python CLI, Streamlit, Gemini API | Basic SDK integration tests, stateless UI chat, and stateful chatbot with history. |
+| 🧠 [Mind_reader.py](./Mind_reader.py) | Desktop Tkinter GUI, Python | Interactive mentalist game that guesses the player's secret symbol using arithmetic. |
+| 🎨 [qr_designer_gui.py](./qr_designer_gui.py) | Desktop Tkinter GUI, Pillow, `qrcode` | Advanced custom QR Code Kiosk Designer with gradients, logo embeds, and live preview. |
+| 🔒 [steg_tool.py](./steg_tool.py) | Desktop Tkinter GUI, Pillow, Hashlib | Image steganography suite that encrypts and hides secret messages inside image pixels (LSB). |
 
 ---
 
@@ -48,7 +51,7 @@ source venv/bin/activate
 ### 3. Install All Required Dependencies
 Each project relies on a subset of packages. You can install all dependencies required across the workspace at once:
 ```bash
-pip install streamlit google-genai PyPDF2 joblib scikit-learn pandas numpy ipykernel
+pip install streamlit google-genai PyPDF2 joblib scikit-learn pandas numpy ipykernel pillow qrcode
 ```
 
 ---
@@ -209,6 +212,52 @@ A playground directory containing various ways to interact with Google Gemini mo
         # OR
         streamlit run simple_gemnini_app/uiapp_with_history.py
         ```
+
+---
+
+### 8. 💻 Desktop GUI Utilities (Root Level)
+
+These are standalone desktop applications built using Python's standard `tkinter` GUI framework.
+
+#### A. 🧠 Mind Reader Game
+An interactive mathematical magic game designed by Team MCA @ NCERC. The application guides the user to pick a 2-digit number, perform a basic calculation, and find the corresponding symbol. The app then automatically and dynamically reveals their secret symbol with pulsing animation effects and light confetti showers.
+
+*   **File:** [Mind_reader.py](./Mind_reader.py)
+*   **Installation:** No external Python dependencies required (uses built-in `tkinter`).
+*   **How to Run:**
+    ```bash
+    python Mind_reader.py
+    ```
+
+---
+
+#### B. 🎨 Custom QR Code Designer
+An advanced QR code kiosk generator featuring a customizable dark UI. It allows users to write custom URLs or texts, generate QR codes with solid or gradient (horizontal, vertical, radial) styles, load custom logo embeds, toggle transparent backgrounds, adjust output sizes, and save locally using a file explorer.
+
+*   **File:** [qr_designer_gui.py](./qr_designer_gui.py)
+*   **Installation:**
+    ```bash
+    pip install pillow qrcode
+    ```
+*   **How to Run:**
+    ```bash
+    python qr_designer_gui.py
+    ```
+
+---
+
+#### C. 🔒 Advanced Steganography Suite
+An image steganography tool that encodes and hides password-secured text messages inside PNG, JPEG, or BMP images using Least Significant Bit (LSB) encoding. The hidden messages are encrypted via XOR operation using a key derived from SHA-256 hash of the password. Includes real-time progress updates and system activity logs.
+
+*   **File:** [steg_tool.py](./steg_tool.py)
+*   **Installation:**
+    ```bash
+    pip install pillow
+    ```
+*   **How to Run:**
+    ```bash
+    python steg_tool.py
+    ```
 
 ---
 
