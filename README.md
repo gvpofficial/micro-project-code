@@ -20,6 +20,7 @@ Below is a quick overview of the applications contained in this repository:
 | 🧠 [Mind_reader.py](./Mind_reader.py) | Desktop Tkinter GUI, Python | Interactive mentalist game that guesses the player's secret symbol using arithmetic. |
 | 🎨 [qr_designer_gui.py](./qr_designer_gui.py) | Desktop Tkinter GUI, Pillow, `qrcode` | Advanced custom QR Code Kiosk Designer with gradients, logo embeds, and live preview. |
 | 🔒 [steg_tool.py](./steg_tool.py) | Desktop Tkinter GUI, Pillow, Hashlib | Image steganography suite that encrypts and hides secret messages inside image pixels (LSB). |
+| 🏎️ [virtual-steering-wheel-master](./virtual-steering-wheel-master) | OpenCV, MediaPipe, `pynput`, Python | Virtual steering wheel game controller that maps hand gestures on a webcam to arrow key presses (steering, gas, brake). |
 
 ---
 
@@ -51,7 +52,7 @@ source venv/bin/activate
 ### 3. Install All Required Dependencies
 Each project relies on a subset of packages. You can install all dependencies required across the workspace at once:
 ```bash
-pip install streamlit google-genai PyPDF2 joblib scikit-learn pandas numpy ipykernel pillow qrcode
+pip install streamlit google-genai PyPDF2 joblib scikit-learn pandas numpy ipykernel pillow qrcode mediapipe pynput
 ```
 
 ---
@@ -257,6 +258,24 @@ An image steganography tool that encodes and hides password-secured text message
 *   **How to Run:**
     ```bash
     python steg_tool.py
+    ```
+
+---
+
+### 9. 🏎️ Virtual Steering Wheel Controller
+A webcam-based virtual steering wheel that tracks your hand positions to control any driving game that uses keyboard arrow keys. Supports steering, default acceleration, and closed-fist braking.
+
+*   **Directory:** [virtual-steering-wheel-master](./virtual-steering-wheel-master)
+*   **Key Files:**
+    *   [steering_wheel.py](./virtual-steering-wheel-master/steering_wheel.py): The main controller script that captures webcam feeds, processes hand coordinates using MediaPipe, and simulates keyboard presses.
+    *   [requirements.txt](./virtual-steering-wheel-master/requirements.txt): Lists dependencies and exact versions required.
+*   **Installation:**
+    ```bash
+    pip install -r virtual-steering-wheel-master/requirements.txt
+    ```
+*   **How to Run:**
+    ```bash
+    python virtual-steering-wheel-master/steering_wheel.py
     ```
 
 ---
