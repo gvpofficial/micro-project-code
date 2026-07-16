@@ -85,13 +85,13 @@ class SteeringController:
             self.angle_history.pop(0)
         return float(np.mean(self.angle_history))
 
-    def update(self, left_wrist, right_wrist, left_hand_closed=False, right_hand_closed=False):
+    def update(self, left_wrist, right_wrist, left_hand_closed=False, right_hand_closed=False, sensitivity=1.0):
         dx = right_wrist[0] - left_wrist[0]
         dy = right_wrist[1] - left_wrist[1]
 
         raw_angle_rad = math.atan2(dy, dx)
         raw_angle_deg = math.degrees(raw_angle_rad)
-        angle = self.smooth_angle(raw_angle_deg)
+        angle = self.smooth_angle(raw_angle_deg) * sensitivity
 
         # 1. Steering direction
         direction = "STRAIGHT"
@@ -163,7 +163,7 @@ def draw_steering_wheel(frame, center, angle_deg, direction, strength):
         cv2.ellipse(frame, (cx, cy), (radius, radius), 0, start_a, end_a, color, 5)
 
 
-def draw_hud(frame, angle, direction, strength, both_hands_visible, fps, action):
+def draw_hud(frame, angle, direction, strength, both_hands_visible, fps, action, sensitivity=1.0):
     h, w = frame.shape[:2]
 
     overlay = frame.copy()
@@ -192,7 +192,7 @@ def draw_hud(frame, angle, direction, strength, both_hands_visible, fps, action)
     cv2.putText(frame, direction,    (mid - 30, bar_y + bar_h + 28), font, 0.8,  dir_color, 2)
 
     if SHOW_ANGLE:
-        cv2.putText(frame, f"{angle:+.1f} deg", (bar_x, h - 20), font, 0.55, CLR_TEXT, 1)
+        cv2.putText(frame, f"Angle: {angle:+.1f} deg  |  Sens: {sensitivity:.1f}x", (bar_x, h - 20), font, 0.55, CLR_TEXT, 1)
 
     cv2.putText(frame, f"FPS: {fps:.0f}", (w - 90, 30), font, 0.55, CLR_ACCENT, 1)
 
@@ -292,6 +292,11 @@ def main():
     print("  Virtual Steering Wheel  |  Press Q to quit")
     print("=" * 50)
 
+    # Create the window and trackbar for Steering Sensitivity slider.
+    cv2.namedWindow("Virtual Steering Wheel")
+    # Sensitivity range: 0.1x to 3.0x (mapped to integer trackbar values 1 to 30. 10 is 1.0x default).
+    cv2.createTrackbar("Sensitivity", "Virtual Steering Wheel", 10, 30, lambda x: None)
+
     try:
         while True:
             ret, frame = cap.read()
@@ -303,6 +308,10 @@ def main():
                 frame = cv2.flip(frame, 1)
 
             h, w = frame.shape[:2]
+
+            # Read current sensitivity from trackbar slider
+            sens_val = cv2.getTrackbarPos("Sensitivity", "Virtual Steering Wheel")
+            sensitivity = max(0.1, sens_val / 10.0) if sens_val >= 0 else 1.0
 
             rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             rgb.flags.writeable = False
@@ -333,7 +342,7 @@ def main():
 
                     draw_hand_connection(frame, (lx_px, ly_px), (rx_px, ry_px), l_closed, r_closed)
                     angle, direction, strength, action = controller.update(
-                        (lx_n, ly_n), (rx_n, ry_n), l_closed, r_closed
+                        (lx_n, ly_n), (rx_n, ry_n), l_closed, r_closed, sensitivity
                     )
                 else:
                     lost_frames += 1
@@ -350,7 +359,7 @@ def main():
             fps       = 1.0 / max(now - prev_time, 1e-6)
             prev_time = now
 
-            draw_hud(frame, angle, direction, strength, both_visible, fps, action)
+            draw_hud(frame, angle, direction, strength, both_visible, fps, action, sensitivity)
             cv2.imshow("Virtual Steering Wheel", frame)
 
             key = cv2.waitKey(1) & 0xFF

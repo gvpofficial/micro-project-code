@@ -8,6 +8,7 @@ Control any car game using your hands as a steering wheel — no hardware needed
 
 Hold both hands toward the camera like you are gripping a steering wheel. 
 - **Steer**: Tilt your hands left or right.
+- **Sensitivity Slider**: Use the slider at the top of the window to adjust sensitivity on the fly (from `0.1x` to `3.0x`, default `1.0x`). Your current sensitivity is displayed on the HUD.
 - **Accelerate / Gas**: Keep your hands open.
 - **Brake / Reverse**: Clench either hand (or both) into a fist.
 
