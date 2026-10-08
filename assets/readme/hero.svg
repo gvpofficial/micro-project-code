@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Micro Project Code Repository</title>
+  <desc id="hero-desc">Curated collection of 14 interactive Python micro-projects covering Generative AI, Computer Vision, Machine Learning, and Desktop utilities.</desc>
+
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080C14"/>
+      <stop offset="50%" stop-color="#0E1626"/>
+      <stop offset="100%" stop-color="#090E18"/>
+    </linearGradient>
+
+    <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162032" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <pattern id="dot-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#334155" fill-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1200" height="400" rx="20" fill="url(#bg-gradient)"/>
+  <rect width="1200" height="400" rx="20" fill="url(#dot-grid)"/>
+  <rect width="1200" height="400" rx="20" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Left Column: Typography & Identity -->
+  <g transform="translate(60, 50)">
+    <!-- Eyebrow Badge -->
+    <rect x="0" y="0" width="250" height="30" rx="6" fill="#1E293B" fill-opacity="0.8" stroke="#334155" stroke-width="1"/>
+    <circle cx="15" cy="15" r="4.5" fill="#38BDF8"/>
+    <text x="28" y="20" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">PYTHON MICRO-LAB • 14 APPS</text>
+
+    <!-- Main Title -->
+    <text x="0" y="78" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5">Micro Project</text>
+    <text x="0" y="122" fill="url(#cyan-glow)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5">Code Repository</text>
+
+    <!-- Tagline -->
+    <text x="0" y="162" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400">
+      Production-ready prototypes spanning GenAI agents,
+    </text>
+    <text x="0" y="190" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400">
+      vision gesture trackers, ML pipelines &amp; desktop suites.
+    </text>
+
+    <!-- Core Technology Chips -->
+    <g transform="translate(0, 222)">
+      <rect x="0" y="0" width="105" height="28" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+      <text x="52" y="18" fill="#38BDF8" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" text-anchor="middle">Streamlit</text>
+
+      <rect x="115" y="0" width="105" height="28" rx="6" fill="#0F172A" stroke="#A855F7" stroke-width="1"/>
+      <text x="167" y="18" fill="#C084FC" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" text-anchor="middle">MediaPipe</text>
+
+      <rect x="230" y="0" width="115" height="28" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+      <text x="287" y="18" fill="#38BDF8" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" text-anchor="middle">Gemini 2.5</text>
+
+      <rect x="355" y="0" width="115" height="28" rx="6" fill="#0F172A" stroke="#10B981" stroke-width="1"/>
+      <text x="412" y="18" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" text-anchor="middle">Scikit-Learn</text>
+    </g>
+
+    <!-- Terminal Command Snippet -->
+    <g transform="translate(0, 270)">
+      <rect x="0" y="0" width="470" height="42" rx="8" fill="#0B111E" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="18" y="26" fill="#38BDF8" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700">&gt;</text>
+      <text x="36" y="26" fill="#E2E8F0" font-family="ui-monospace, Consolas, monospace" font-size="14">git clone &amp;&amp; streamlit run chatapp/app.py</text>
+      <circle cx="445" cy="21" r="5" fill="#10B981"/>
+    </g>
+  </g>
+
+  <!-- Right Column: Interactive Modules Grid -->
+  <g transform="translate(630, 42)">
+    <!-- Card 1: GenAI & LLM Assistants -->
+    <g transform="translate(0, 0)">
+      <rect width="245" height="142" rx="12" fill="url(#card-grad)" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="16" y="16" width="32" height="32" rx="8" fill="#0369A1" fill-opacity="0.3"/>
+      <text x="32" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">⚡</text>
+      <text x="58" y="37" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">GenAI &amp; Agents</text>
+      <text x="16" y="75" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">ATS Resume Grader</text>
+      <text x="16" y="99" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Kerala Diet Planner</text>
+      <text x="16" y="123" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Interview Evaluator</text>
+      <circle cx="225" cy="24" r="3.5" fill="#38BDF8"/>
+    </g>
+
+    <!-- Card 2: Computer Vision & Gestures -->
+    <g transform="translate(265, 0)">
+      <rect width="245" height="142" rx="12" fill="url(#card-grad)" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="16" y="16" width="32" height="32" rx="8" fill="#6B21A8" fill-opacity="0.3"/>
+      <text x="32" y="38" fill="#C084FC" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">👁️</text>
+      <text x="58" y="37" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Vision &amp; Gestures</text>
+      <text x="16" y="75" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Air Piano Synthesizer</text>
+      <text x="16" y="99" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Virtual Steering Wheel</text>
+      <text x="16" y="123" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Balloon Pop Game</text>
+      <circle cx="225" cy="24" r="3.5" fill="#A855F7"/>
+    </g>
+
+    <!-- Card 3: Machine Learning & Analytics -->
+    <g transform="translate(0, 160)">
+      <rect width="245" height="142" rx="12" fill="url(#card-grad)" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="16" y="16" width="32" height="32" rx="8" fill="#065F46" fill-opacity="0.3"/>
+      <text x="32" y="38" fill="#34D399" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">📊</text>
+      <text x="58" y="37" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">ML &amp; Data Prep</text>
+      <text x="16" y="75" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Student Grade Predictor</text>
+      <text x="16" y="99" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Data Cleaning Workflow</text>
+      <text x="16" y="123" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Scikit-Learn Classifiers</text>
+      <circle cx="225" cy="24" r="3.5" fill="#10B981"/>
+    </g>
+
+    <!-- Card 4: Desktop & Security Utilities -->
+    <g transform="translate(265, 160)">
+      <rect width="245" height="142" rx="12" fill="url(#card-grad)" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="16" y="16" width="32" height="32" rx="8" fill="#92400E" fill-opacity="0.3"/>
+      <text x="32" y="38" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">🔒</text>
+      <text x="58" y="37" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Desktop &amp; Crypto</text>
+      <text x="16" y="75" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">LSB Steganography Suite</text>
+      <text x="16" y="99" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">QR Designer Kiosk</text>
+      <text x="16" y="123" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Mind Reader Magician</text>
+      <circle cx="225" cy="24" r="3.5" fill="#F59E0B"/>
+    </g>
+  </g>
+</svg>

@@ -1,296 +1,323 @@
-# Micro Project Code Repository
+<div align="center">
 
-Welcome to the **Micro Project Code Repository**. This is a collection of interactive web applications, desktop GUI utilities, and machine learning demos built primarily using Python, Streamlit, Tkinter, and the Google GenAI SDK. These projects demonstrate a wide range of functionalities—from basic utility calculators and classic logic games to state-of-the-art AI-powered tools like resume analysis and personalized nutrition planners.
+<img src="assets/readme/hero.svg" alt="Micro Project Code Repository - 14 Interactive Python Applications in AI, Computer Vision, Machine Learning, and Desktop GUI" width="100%">
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/Streamlit-1.30%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/MediaPipe-Vision-0097A7?style=for-the-badge&logo=google&logoColor=white" alt="MediaPipe">
+  <img src="https://img.shields.io/badge/Google_GenAI-Gemini_2.5-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google GenAI">
+  <img src="https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-Learn">
+  <img src="https://img.shields.io/badge/OpenCV-Computer_Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
+</p>
 
-## 📂 Repository Overview
+**A curated monorepo of 14 hands-on, ready-to-run Python micro-projects.**  
+From real-time webcam gesture controllers and multimodal LLM agents to predictive ML pipelines and cryptographic desktop tools.
 
-Below is a quick overview of the applications contained in this repository:
+[Quick Start](#-quick-start) • [Architecture](#-architecture) • [Project Catalog](#-project-catalog) • [API Security](#-api-key-configuration) • [Repository Map](#-repository-map)
 
-| Project / File | Interface & Core Technology | Description |
-| :--- | :--- | :--- |
-| 🧮 [calculator](./calculator) | Streamlit, Python | Simple arithmetic calculators with single-page and tabbed layouts. |
-| 💬 [chatapp](./chatapp) | Streamlit, Gemini API (`google-genai`) | A conversational chatbot using the standard Gemini 2.5 Flash model. |
-| 🎓 [gradeprediction](./gradeprediction) | Streamlit, Scikit-Learn, Jupyter | A predictive model that estimates student grades based on study habits and support. |
-| 🎯 [number_guessing_game](./number_guessing_game) | Streamlit (Session State) | A stateful guess-the-number game with a limited number of attempts. |
-| 🍎 [nutrition_planner](./nutrition_planner) | Streamlit, Gemini API (`google-genai`) | Calorie calculation and Kerala-cuisine weekly diet planning agent. |
-| 📄 [resume_analyzer](./resume_analyzer) | Streamlit, PyPDF2, Gemini API | An ATS resume compatibility grader and improvement recommender. |
-| 🚀 [simple_gemnini_app](./simple_gemnini_app) | Python CLI, Streamlit, Gemini API | Basic SDK integration tests, stateless UI chat, and stateful chatbot with history. |
-| 🧠 [Mind_reader.py](./Mind_reader.py) | Desktop Tkinter GUI, Python | Interactive mentalist game that guesses the player's secret symbol using arithmetic. |
-| 🎨 [qr_designer_gui.py](./qr_designer_gui.py) | Desktop Tkinter GUI, Pillow, `qrcode` | Advanced custom QR Code Kiosk Designer with gradients, logo embeds, and live preview. |
-| 🔒 [steg_tool.py](./steg_tool.py) | Desktop Tkinter GUI, Pillow, Hashlib | Image steganography suite that encrypts and hides secret messages inside image pixels (LSB). |
-| 🏎️ [virtual-steering-wheel-master](./virtual-steering-wheel-master) | OpenCV, MediaPipe, `pynput`, Python | Virtual steering wheel game controller that maps hand gestures on a webcam to arrow key presses (steering, gas, brake). |
+</div>
 
 ---
 
-## ⚙️ Global Installation & Prerequisites
+## ⚡ Quick Start
 
-To run any of the applications in this repository, you should have **Python 3.9 or higher** installed. Follow these steps to set up your environment:
+Clone the repository and set up a clean Python virtual environment to run any project in seconds.
 
-### 1. Clone the Repository
+### 1. Clone & Set Up Environment
+
 ```bash
+# Clone the repository
 git clone https://github.com/your-username/micro-project-code-repository.git
 cd micro-project-code-repository
-```
 
-### 2. Set Up a Virtual Environment (Recommended)
-It is highly recommended to run these projects inside a virtual environment to manage dependencies cleanly.
-
-**On Windows (Command Prompt / PowerShell):**
-```powershell
+# Create & activate a virtual environment
+# Windows (PowerShell):
 python -m venv venv
-venv\Scripts\activate
-```
+venv\Scripts\Activate.ps1
 
-**On macOS/Linux:**
-```bash
+# Linux / macOS:
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install All Required Dependencies
-Each project relies on a subset of packages. You can install all dependencies required across the workspace at once:
+### 2. Install Dependencies
+
+You can install all required dependencies across the entire collection with a single command:
+
 ```bash
-pip install streamlit google-genai PyPDF2 joblib scikit-learn pandas numpy ipykernel pillow qrcode mediapipe pynput
+pip install streamlit google-genai langchain langchain-google-genai PyPDF2 joblib scikit-learn pandas numpy ipykernel pillow qrcode mediapipe pynput opencv-python
+```
+
+### 3. Launch Any Prototype
+
+Pick an app and run it immediately:
+
+```bash
+# 🤖 Run the Gemini Conversational Assistant
+streamlit run chatapp/app.py
+
+# 🎹 Run the MediaPipe Air Piano (requires webcam)
+python air_piano/piano.py
+
+# 🔐 Launch the LSB Steganography Encryption Suite
+python single_code_files/steg_tool.py
+
+# 📈 Launch the Student Grade Prediction ML App
+streamlit run gradeprediction/App.py
 ```
 
 ---
 
-## 🛠️ Detailed Project Guides
+## 🏛️ Architecture
 
-### 1. 🧮 Calculator Application
-A collection of simple calculator modules demonstrating how to capture numerical inputs and trigger operations using Streamlit buttons.
+The repository is structured into four decoupled layers, allowing each micro-project to remain lightweight, independently testable, and self-contained without monolithic coupling.
 
-*   **Directory:** [calculator](./calculator)
-*   **Key Files:**
-    *   [cal.py](./calculator/cal.py): Single-page interface containing buttons for addition, subtraction, division, and multiplication.
-    *   [tabcal.py](./calculator/tabcal.py): A tabbed interface separating operations into individual Streamlit tabs.
-    *   [add.py](./calculator/add.py): Simple addition-only tool.
-    *   [sub.py](./calculator/sub.py): Simple subtraction-only tool.
-*   **Installation:**
-    ```bash
-    pip install streamlit
-    ```
-*   **How to Run:**
-    ```bash
-    streamlit run calculator/cal.py
-    # OR
-    streamlit run calculator/tabcal.py
-    ```
+<div align="center">
+  <img src="assets/readme/architecture.svg" alt="Micro Project System Architecture Diagram showing Inputs, Processing Engines, Presentation Layer, and Interactive Deliverables" width="100%">
+</div>
 
 ---
 
-### 2. 💬 Gemini Chat Application
-A simple chatbot demonstrating integration with the Google GenAI SDK. Users can chat with the AI using `gemini-2.5-flash`.
+## 📂 Project Catalog
 
-*   **Directory:** [chatapp](./chatapp)
-*   **Key Files:**
-    *   [app.py](./chatapp/app.py): The main Chat application interface.
-*   **Configuration:**
-    Open [app.py](./chatapp/app.py) and configure your API key at line 4:
-    ```python
-    api_key = "Your-api-key"
-    ```
-*   **Installation:**
-    ```bash
-    pip install streamlit google-genai
-    ```
-*   **How to Run:**
+Each application is organized by domain, accompanied by its core files, dependencies, and immediate execution commands.
+
+```
+├── 🤖 1. Generative AI & Intelligent Agents
+├── 👁️ 2. Computer Vision & Gesture Control
+├── 📊 3. Machine Learning & Data Intelligence
+├── 🖥️ 4. Desktop GUI & Cryptography Utilities
+└── 🧮 5. Classic Logic & Interactive Apps
+```
+
+---
+
+### 1. 🤖 Generative AI & Intelligent Agents
+
+AI-powered applications utilizing the modern **Google GenAI SDK (`google-genai`)** with Gemini models and **LangChain** orchestration.
+
+#### 💬 Gemini Chatbot
+*   **Directory:** [`chatapp`](./chatapp) | **Main File:** [`chatapp/app.py`](./chatapp/app.py)
+*   **Description:** An interactive conversational assistant built with Streamlit and Gemini 2.5 Flash, providing fluid natural language dialog.
+*   **Run:**
     ```bash
     streamlit run chatapp/app.py
     ```
 
----
-
-### 3. 🎓 Grade Prediction App
-An end-to-end Machine Learning pipeline. It trains a classification model on synthetic student performance data using scikit-learn, exports the models, and loads them into a Streamlit interface for live predictions.
-
-*   **Directory:** [gradeprediction](./gradeprediction)
-*   **Key Files:**
-    *   [App.py](./gradeprediction/App.py): Streamlit web app that gathers inputs (study hours, absences, tutoring status, parental support, extracurriculars) and displays the predicted grade ('A', 'B', 'C', 'D').
-    *   [grade_prediction.ipynb](./gradeprediction/grade_prediction.ipynb): Jupyter Notebook containing data exploration, scaling, training, evaluation, and serialization code.
-    *   `synthetic_student_performance.csv`: CSV dataset used for model training.
-*   **Installation:**
-    ```bash
-    pip install streamlit joblib scikit-learn pandas numpy
-    ```
-*   **How to Run:**
-    1.  Ensure you have `grade_model.pkl` and `sacler.pkl` generated by running the [grade_prediction.ipynb](./gradeprediction/grade_prediction.ipynb) notebook.
-    2.  Start the Streamlit application:
-        ```bash
-        streamlit run gradeprediction/App.py
-        ```
-
----
-
-### 4. 🎯 Number Guessing Game
-An interactive number guessing game that leverages Streamlit's `st.session_state` to implement state persistence and keep track of user scores/attempts.
-
-*   **Directory:** [number_guessing_game](./number_guessing_game)
-*   **Key Files:**
-    *   [app.py](./number_guessing_game/app.py): Holds the state initialization, guessing logic, attempts count, success/error banners, and play again trigger.
-*   **Installation:**
-    ```bash
-    pip install streamlit
-    ```
-*   **How to Run:**
-    ```bash
-    streamlit run number_guessing_game/app.py
-    ```
-
----
-
-### 5. 🍎 Kerala Nutrition Planner
-An AI-powered dietitian assistant specializing in Kerala cuisine. It calculates the user's Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) and then prompts Gemini to generate a healthy, traditional one-week meal plan (e.g., featuring Matta rice, Upma, Idly).
-
-*   **Directory:** [nutrition_planner](./nutrition_planner)
-*   **Key Files:**
-    *   [app.py](./nutrition_planner/app.py): Calorie calculations and prompts.
-*   **Configuration:**
-    Open [app.py](./nutrition_planner/app.py) and configure your API key at line 6:
-    ```python
-    client = genai.Client(api_key="your_api_key")
-    ```
-*   **Installation:**
-    ```bash
-    pip install streamlit google-genai
-    ```
-*   **How to Run:**
-    ```bash
-    streamlit run nutrition_planner/app.py
-    ```
-
----
-
-### 6. 📄 ATS Resume Analyzer
-An ATS compatibility analyzer. The application reads user-uploaded resume PDFs, extracts the text using `PyPDF2`, and utilizes `gemini-2.5-flash` to evaluate the resume against a user-provided job description.
-
-*   **Directory:** [resume_analyzer](./resume_analyzer)
-*   **Key Files:**
-    *   [resume_analyzer.py](./resume_analyzer/resume_analyzer.py): Handles page config, PDF uploading, text parsing, and API feedback.
-*   **Configuration:**
-    Open [resume_analyzer.py](./resume_analyzer/resume_analyzer.py) and configure your API key at line 8:
-    ```python
-    api_key = "your_api_key"
-    ```
-*   **Installation:**
-    ```bash
-    pip install streamlit PyPDF2 google-genai
-    ```
-*   **How to Run:**
+#### 📄 ATS Resume Analyzer
+*   **Directory:** [`resume_analyzer`](./resume_analyzer) | **Main File:** [`resume_analyzer/resume_analyzer.py`](./resume_analyzer/resume_analyzer.py)
+*   **Description:** Upload PDF resumes to automatically extract text using `PyPDF2`, evaluate content against job descriptions, and generate ATS compatibility scores and actionable improvements.
+*   **Run:**
     ```bash
     streamlit run resume_analyzer/resume_analyzer.py
     ```
 
----
-
-### 7. 🚀 Simple Gemini Application
-A playground directory containing various ways to interact with Google Gemini models.
-
-*   **Directory:** [simple_gemnini_app](./simple_gemnini_app)
-*   **Key Files:**
-    *   [gemini_app.py](./simple_gemnini_app/gemini_app.py): Simple Python CLI script using the `gemini-3.5-flash` model.
-    *   [uiappv1.py](./simple_gemnini_app/uiappv1.py): Stateless chat application using Gemini 2.5 Flash.
-    *   [uiapp_with_history.py](./simple_gemnini_app/uiapp_with_history.py): Stateful chatbot that retains session message history for context.
-*   **Configuration:**
-    Configure your Gemini API key in the respective files:
-    *   In [gemini_app.py](./simple_gemnini_app/gemini_app.py) (Line 4)
-    *   In [uiappv1.py](./simple_gemnini_app/uiappv1.py) (Line 5)
-    *   In [uiapp_with_history.py](./simple_gemnini_app/uiapp_with_history.py) (Line 6)
-*   **Installation:**
+#### 🍎 Kerala Nutrition Planner
+*   **Directory:** [`nutrition_planner`](./nutrition_planner) | **Main File:** [`nutrition_planner/app.py`](./nutrition_planner/app.py)
+*   **Description:** Calculates Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE), then prompts Gemini to generate a healthy, traditional 7-day Kerala meal plan (Matta rice, Idly, Upma, Thoran).
+*   **Run:**
     ```bash
-    pip install streamlit google-genai
+    streamlit run nutrition_planner/app.py
     ```
-*   **How to Run:**
-    *   For CLI test:
-        ```bash
-        python simple_gemnini_app/gemini_app.py
-        ```
-    *   For UI tests:
-        ```bash
-        streamlit run simple_gemnini_app/uiappv1.py
-        # OR
-        streamlit run simple_gemnini_app/uiapp_with_history.py
-        ```
 
----
-
-### 8. 💻 Desktop GUI Utilities (Root Level)
-
-These are standalone desktop applications built using Python's standard `tkinter` GUI framework.
-
-#### A. 🧠 Mind Reader Game
-An interactive mathematical magic game designed by Team MCA @ NCERC. The application guides the user to pick a 2-digit number, perform a basic calculation, and find the corresponding symbol. The app then automatically and dynamically reveals their secret symbol with pulsing animation effects and light confetti showers.
-
-*   **File:** [Mind_reader.py](./Mind_reader.py)
-*   **Installation:** No external Python dependencies required (uses built-in `tkinter`).
-*   **How to Run:**
+#### 🎯 AI Interview Evaluator
+*   **Directory:** [`ai_evaluator`](./ai_evaluator) | **Key Files:** [`01_level1.py`](./ai_evaluator/01_level1.py), [`02_level2.py`](./ai_evaluator/02_level2.py), [`03_level1_langchain_version.py`](./ai_evaluator/03_level1_langchain_version.py), [`04_level2_langchain_version.py`](./ai_evaluator/04_level2_langchain_version.py)
+*   **Description:** Progressive technical interview coaching toolkit. Generates custom interview questions based on candidate skillset and target role, then conducts multi-turn answer evaluations with scoring and constructive feedback using both raw GenAI and LangChain chains.
+*   **Run:**
     ```bash
-    python Mind_reader.py
+    # Level 1: CLI Question Generation
+    python ai_evaluator/01_level1.py
+    # Level 2: Full Multi-Turn Q&A Evaluation
+    python ai_evaluator/02_level2.py
+    ```
+
+#### 🚀 Gemini Sandbox & Chat with History
+*   **Directory:** [`simple_gemnini_app`](./simple_gemnini_app) | **Key Files:** [`gemini_app.py`](./simple_gemnini_app/gemini_app.py), [`uiappv1.py`](./simple_gemnini_app/uiappv1.py), [`uiapp_with_history.py`](./simple_gemnini_app/uiapp_with_history.py)
+*   **Description:** Step-by-step SDK playground comparing CLI execution (`gemini-3.5-flash`), single-turn stateless Streamlit chat, and multi-turn session-state chat with full conversational history.
+*   **Run:**
+    ```bash
+    streamlit run simple_gemnini_app/uiapp_with_history.py
+    ```
+
+#### 💡 AI Utility Chat
+*   **Directory:** [`ai_utility_chat`](./ai_utility_chat) | **Main File:** [`ai_utility_chat/ai_utility.py`](./ai_utility_chat/ai_utility.py)
+*   **Description:** A lightweight, prompt-engineered Streamlit utility companion designed for quick problem-solving and ideation.
+*   **Run:**
+    ```bash
+    streamlit run ai_utility_chat/ai_utility.py
     ```
 
 ---
 
-#### B. 🎨 Custom QR Code Designer
-An advanced QR code kiosk generator featuring a customizable dark UI. It allows users to write custom URLs or texts, generate QR codes with solid or gradient (horizontal, vertical, radial) styles, load custom logo embeds, toggle transparent backgrounds, adjust output sizes, and save locally using a file explorer.
+### 2. 👁️ Computer Vision & Gesture Control
 
-*   **File:** [qr_designer_gui.py](./qr_designer_gui.py)
-*   **Installation:**
-    ```bash
-    pip install pillow qrcode
-    ```
-*   **How to Run:**
-    ```bash
-    python qr_designer_gui.py
-    ```
+Real-time human-computer interaction utilizing **OpenCV** and **Google MediaPipe** for webcam tracking, skeletal landmark analysis, and gesture-driven control.
 
----
-
-#### C. 🔒 Advanced Steganography Suite
-An image steganography tool that encodes and hides password-secured text messages inside PNG, JPEG, or BMP images using Least Significant Bit (LSB) encoding. The hidden messages are encrypted via XOR operation using a key derived from SHA-256 hash of the password. Includes real-time progress updates and system activity logs.
-
-*   **File:** [steg_tool.py](./steg_tool.py)
-*   **Installation:**
+#### 🎹 Air Piano Synthesizer
+*   **Directory:** [`air_piano`](./air_piano) | **Main File:** [`air_piano/piano.py`](./air_piano/piano.py)
+*   **Description:** A touchless virtual musical instrument. Uses MediaPipe Hands to detect index finger positions over on-screen piano keys, synthesizing musical notes (C to B across two octaves) via system audio with landmark smoothing.
+*   **Run:**
     ```bash
-    pip install pillow
-    ```
-*   **How to Run:**
-    ```bash
-    python steg_tool.py
+    python air_piano/piano.py
     ```
 
----
-
-### 9. 🏎️ Virtual Steering Wheel Controller
-A webcam-based virtual steering wheel that tracks your hand positions to control any driving game that uses keyboard arrow keys. Supports steering, default acceleration, and closed-fist braking.
-
-*   **Directory:** [virtual-steering-wheel-master](./virtual-steering-wheel-master)
-*   **Key Files:**
-    *   [steering_wheel.py](./virtual-steering-wheel-master/steering_wheel.py): The main controller script that captures webcam feeds, processes hand coordinates using MediaPipe, and simulates keyboard presses.
-    *   [requirements.txt](./virtual-steering-wheel-master/requirements.txt): Lists dependencies and exact versions required.
-*   **Installation:**
+#### 🎈 Balloon Pop Augmented Reality Game
+*   **Directory:** [`baloon_pop`](./baloon_pop) | **Main File:** [`baloon_pop/baloonpop.py`](./baloon_pop/baloonpop.py)
+*   **Description:** An interactive computer vision game. Colorful balloons float upward on the live webcam feed while MediaPipe's `hand_landmarker.task` tracks fingertip coordinates in real time. Pop balloons before they escape, with score multipliers and lives remaining.
+*   **Run:**
     ```bash
-    pip install -r virtual-steering-wheel-master/requirements.txt
+    python baloon_pop/baloonpop.py
     ```
-*   **How to Run:**
+
+#### 🏎️ Virtual Steering Wheel Controller
+*   **Directory:** [`virtual-steering-wheel-master`](./virtual-steering-wheel-master) | **Main File:** [`virtual-steering-wheel-master/steering_wheel.py`](./virtual-steering-wheel-master/steering_wheel.py)
+*   **Description:** Turn your webcam into a physical game controller. Tracks two-hand rotation angles to simulate steering, while closed-fist gestures trigger braking and open palms handle acceleration via simulated keyboard arrow keys (`pynput`). Compatible with keyboard-driven racing games.
+*   **Run:**
     ```bash
     python virtual-steering-wheel-master/steering_wheel.py
     ```
 
 ---
 
-## 🔒 Security Best Practice: API Key Management
-For safety, avoid hardcoding your API key directly in code that will be pushed to public repositories. Instead:
-1.  **Environment Variables:** Set your key as an environment variable:
-    *   **Windows Command Prompt:** `set GEMINI_API_KEY="your_api_key_here"`
-    *   **PowerShell:** `$env:GEMINI_API_KEY="your_api_key_here"`
-    *   **Linux/macOS:** `export GEMINI_API_KEY="your_api_key_here"`
-2.  **Code Updates:** Modify the client initialization to pick up the key automatically:
-    ```python
-    import os
-    from google import genai
-    
-    # Initializes using GEMINI_API_KEY env variable automatically
-    client = genai.Client() 
+### 3. 📊 Machine Learning & Data Intelligence
+
+Practical machine learning workflows covering data preprocessing, exploratory data analysis, and live model inference.
+
+#### 🎓 Student Grade Predictor
+*   **Directory:** [`gradeprediction`](./gradeprediction) | **Key Files:** [`gradeprediction/App.py`](./gradeprediction/App.py), [`gradeprediction/grade_prediction.ipynb`](./gradeprediction/grade_prediction.ipynb)
+*   **Description:** An end-to-end classification system trained on student performance metrics (study hours, attendance, parental support, tutoring). The Jupyter Notebook handles preprocessing, StandardScaler normalization, and Scikit-Learn model export; the Streamlit app delivers real-time grade predictions (A, B, C, D).
+*   **Run:**
+    ```bash
+    streamlit run gradeprediction/App.py
     ```
+
+#### 🧹 Comprehensive Data Cleaning Workflow
+*   **Directory:** [`data_cleaning`](./data_cleaning) | **Key Files:** [`student_data_cleaning.ipynb`](./data_cleaning/student_data_cleaning.ipynb), [`steps_codes.md`](./data_cleaning/steps_codes.md)
+*   **Description:** A documented data science notebook outlining standard industry practices for tabular data: imputing null values, outlier remediation, categorical encoding, feature scaling, and preparation for ML model ingestion.
+
+---
+
+### 4. 🖥️ Desktop GUI & Cryptography Utilities
+
+Standalone desktop applications built with Python's standard `tkinter` framework and the Pillow imaging library.
+
+#### 🔒 Advanced LSB Steganography Suite
+*   **Directory:** [`single_code_files`](./single_code_files) | **File:** [`single_code_files/steg_tool.py`](./single_code_files/steg_tool.py)
+*   **Description:** A security suite that conceals confidential text messages inside image pixels (PNG, JPEG, BMP) using Least Significant Bit (LSB) embedding. Features password-derived SHA-256 key generation and XOR encryption with progress reporting.
+*   **Run:**
+    ```bash
+    python single_code_files/steg_tool.py
+    ```
+
+#### 🎨 Custom QR Code Designer Kiosk
+*   **Directory:** [`single_code_files`](./single_code_files) | **File:** [`single_code_files/qr_designer_gui.py`](./single_code_files/qr_designer_gui.py)
+*   **Description:** Modern dark-mode kiosk for generating customized QR codes. Supports linear, radial, and horizontal gradient coloring, custom central logo embedding, transparency toggles, and high-resolution export.
+*   **Run:**
+    ```bash
+    python single_code_files/qr_designer_gui.py
+    ```
+
+#### 🧠 Mind Reader Magic Game
+*   **Directory:** [`single_code_files`](./single_code_files) | **File:** [`single_code_files/Mind_reader.py`](./single_code_files/Mind_reader.py)
+*   *Designed by Team MCA @ NCERC.*
+*   **Description:** An interactive mentalist magic trick based on modular arithmetic. Users choose a 2-digit number and perform basic calculations; the app then reveals their secret symbol with pulsing animation effects and confetti graphics.
+*   **Run:**
+    ```bash
+    python single_code_files/Mind_reader.py
+    ```
+
+---
+
+### 5. 🧮 Classic Logic & Interactive Apps
+
+#### 🧮 Calculator Modules
+*   **Directory:** [`calculator`](./calculator) | **Key Files:** [`cal.py`](./calculator/cal.py), [`tabcal.py`](./calculator/tabcal.py), [`add.py`](./calculator/add.py), [`sub.py`](./calculator/sub.py)
+*   **Description:** Clean Streamlit calculation interfaces exploring single-view layouts, multi-tab operations, and component isolation.
+*   **Run:**
+    ```bash
+    streamlit run calculator/cal.py
+    # OR
+    streamlit run calculator/tabcal.py
+    ```
+
+#### 🎯 Number Guessing Game
+*   **Directory:** [`number_guessing_game`](./number_guessing_game) | **Main File:** [`number_guessing_game/app.py`](./number_guessing_game/app.py)
+*   **Description:** Demonstrates `st.session_state` persistence in Streamlit. Users guess a randomly generated secret number with limited attempts, feedback hints, and win/loss state resets.
+*   **Run:**
+    ```bash
+    streamlit run number_guessing_game/app.py
+    ```
+
+---
+
+## 🔐 API Key Configuration
+
+For security best practices, **never commit raw API keys to public repositories**. Several applications in this repository support automatic key discovery through environment variables:
+
+### 1. Set Your Environment Variable
+
+```bash
+# Windows PowerShell:
+$env:GEMINI_API_KEY="your-google-api-key-here"
+
+# Windows Command Prompt:
+set GEMINI_API_KEY=your-google-api-key-here
+
+# Linux / macOS:
+export GEMINI_API_KEY="your-google-api-key-here"
+```
+
+### 2. Standard Client Initialization
+
+The applications instantiate the official Google GenAI client:
+
+```python
+import os
+from google import genai
+
+# Automatically detects the GEMINI_API_KEY environment variable
+client = genai.Client()
+```
+
+> [!TIP]
+> If you prefer setting keys within a local `.env` file, install `python-dotenv` (`pip install python-dotenv`) and invoke `load_dotenv()` at application launch.
+
+---
+
+## 🗺️ Repository Map
+
+| # | Project Name | Directory / Path | Primary Tech Stack | Interface |
+|---|:---|:---|:---|:---|
+| 1 | **Gemini Chat** | [`chatapp/`](./chatapp) | Streamlit, Google GenAI (`gemini-2.5-flash`) | Web UI |
+| 2 | **ATS Resume Analyzer** | [`resume_analyzer/`](./resume_analyzer) | Streamlit, PyPDF2, Google GenAI | Web UI |
+| 3 | **Kerala Nutrition Planner** | [`nutrition_planner/`](./nutrition_planner) | Streamlit, Google GenAI, Dietetics Math | Web UI |
+| 4 | **AI Interview Evaluator** | [`ai_evaluator/`](./ai_evaluator) | Python, Google GenAI, LangChain | CLI / Console |
+| 5 | **Gemini SDK Playground** | [`simple_gemnini_app/`](./simple_gemnini_app) | Streamlit, Python CLI, Google GenAI | CLI + Web UI |
+| 6 | **AI Utility Companion** | [`ai_utility_chat/`](./ai_utility_chat) | Streamlit, Google GenAI | Web UI |
+| 7 | **Air Piano Synthesizer** | [`air_piano/`](./air_piano) | OpenCV, MediaPipe Hands, Winsound | Webcam Window |
+| 8 | **Balloon Pop AR Game** | [`baloon_pop/`](./baloon_pop) | OpenCV, MediaPipe Tasks (`hand_landmarker`) | Webcam Window |
+| 9 | **Virtual Steering Wheel** | [`virtual-steering-wheel-master/`](./virtual-steering-wheel-master) | OpenCV, MediaPipe, `pynput` | Webcam + Game Sim |
+| 10 | **Student Grade Predictor** | [`gradeprediction/`](./gradeprediction) | Streamlit, Scikit-Learn, Pandas | Web UI |
+| 11 | **Data Cleaning Pipeline** | [`data_cleaning/`](./data_cleaning) | Jupyter Notebook, Pandas, NumPy | Notebook |
+| 12 | **LSB Steganography Suite** | [`single_code_files/steg_tool.py`](./single_code_files/steg_tool.py) | Tkinter, Pillow, SHA-256 / XOR | Desktop GUI |
+| 13 | **QR Designer Kiosk** | [`single_code_files/qr_designer_gui.py`](./single_code_files/qr_designer_gui.py) | Tkinter, Pillow, `qrcode` | Desktop GUI |
+| 14 | **Mind Reader Magician** | [`single_code_files/Mind_reader.py`](./single_code_files/Mind_reader.py) | Tkinter GUI, Python Math | Desktop GUI |
+| 15 | **Calculator Modules** | [`calculator/`](./calculator) | Streamlit | Web UI |
+| 16 | **Number Guessing Game** | [`number_guessing_game/`](./number_guessing_game) | Streamlit Session State | Web UI |
+
+---
+
+## 💻 System & Hardware Requirements
+
+- **Python Version:** Python 3.9, 3.10, or 3.11 recommended.
+- **Webcam:** Required for Computer Vision projects (`air_piano`, `baloon_pop`, `virtual-steering-wheel-master`).
+- **Sound System:** The `air_piano` module uses Windows `winsound` by default; on non-Windows platforms, it will run without audio or can be linked to `pygame.mixer` / `simpleaudio`.
+- **Operating Systems:** Fully cross-platform across Windows, macOS, and Linux (desktop GUI utilities require a display server).
+
+---
+
+## 📜 License
+
+This repository is distributed under the [MIT License](LICENSE). Feel free to use, adapt, and build upon these prototypes for your own experiments and projects!

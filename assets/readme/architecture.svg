@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Micro Project Repository Architecture</title>
+  <desc id="arch-desc">Layered system architecture showing the flow from inputs and perception through AI and computer vision engines to interactive Streamlit and desktop interfaces.</desc>
+
+  <defs>
+    <linearGradient id="layer-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B0F19"/>
+    </linearGradient>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Container -->
+  <rect width="1200" height="340" rx="20" fill="#070A11" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <g transform="translate(50, 36)">
+    <circle cx="8" cy="8" r="6" fill="#38BDF8"/>
+    <text x="24" y="14" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Architecture &amp; Execution Pipeline</text>
+    <text x="500" y="14" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="16">Modular decoupled design across 4 operational layers</text>
+  </g>
+
+  <!-- Layer 1: Inputs & Sensory Feeds -->
+  <g transform="translate(50, 75)">
+    <rect width="240" height="230" rx="14" fill="url(#layer-bg)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="18" y="18" width="8" height="8" rx="2" fill="#38BDF8"/>
+    <text x="36" y="27" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">1. Inputs &amp; Feeds</text>
+
+    <!-- Item 1 -->
+    <rect x="16" y="46" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="69" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">📹 Live Webcam Stream</text>
+
+    <!-- Item 2 -->
+    <rect x="16" y="90" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="113" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">📄 PDF &amp; Document Text</text>
+
+    <!-- Item 3 -->
+    <rect x="16" y="134" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="157" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">📊 Tabular CSV Data</text>
+
+    <!-- Item 4 -->
+    <rect x="16" y="178" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="201" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">💬 User Prompts &amp; Games</text>
+  </g>
+
+  <!-- Flow connector 1 -> 2 -->
+  <line x1="298" y1="190" x2="334" y2="190" stroke="#475569" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Core Processing Engines -->
+  <g transform="translate(340, 75)">
+    <rect width="240" height="230" rx="14" fill="url(#layer-bg)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="18" y="18" width="8" height="8" rx="2" fill="#818CF8"/>
+    <text x="36" y="27" fill="#818CF8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">2. Processing Engines</text>
+
+    <!-- Item 1 -->
+    <rect x="16" y="46" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="69" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">⚡ Google GenAI (Gemini)</text>
+
+    <!-- Item 2 -->
+    <rect x="16" y="90" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="113" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">✋ MediaPipe Tasks</text>
+
+    <!-- Item 3 -->
+    <rect x="16" y="134" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="157" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">🤖 Scikit-Learn ML</text>
+
+    <!-- Item 4 -->
+    <rect x="16" y="178" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="201" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">🔐 LSB &amp; SHA-256 Crypto</text>
+  </g>
+
+  <!-- Flow connector 2 -> 3 -->
+  <line x1="588" y1="190" x2="624" y2="190" stroke="#475569" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Presentation & Frameworks -->
+  <g transform="translate(630, 75)">
+    <rect width="240" height="230" rx="14" fill="url(#layer-bg)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="18" y="18" width="8" height="8" rx="2" fill="#34D399"/>
+    <text x="36" y="27" fill="#34D399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">3. Presentation Layer</text>
+
+    <!-- Item 1 -->
+    <rect x="16" y="46" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="69" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">🌐 Streamlit Web UI</text>
+
+    <!-- Item 2 -->
+    <rect x="16" y="90" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="113" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">👁️ OpenCV Video Loops</text>
+
+    <!-- Item 3 -->
+    <rect x="16" y="134" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="157" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">🖥️ Tkinter Desktop GUI</text>
+
+    <!-- Item 4 -->
+    <rect x="16" y="178" width="208" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="201" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="16">💻 Terminal CLI Scripts</text>
+  </g>
+
+  <!-- Flow connector 3 -> 4 -->
+  <line x1="878" y1="190" x2="914" y2="190" stroke="#475569" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Interactive Deliverables -->
+  <g transform="translate(920, 75)">
+    <rect width="230" height="230" rx="14" fill="url(#layer-bg)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="18" y="18" width="8" height="8" rx="2" fill="#FBBF24"/>
+    <text x="36" y="27" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="18" font-weight="700">4. Interactive Apps</text>
+
+    <!-- Item 1 -->
+    <rect x="16" y="46" width="198" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="26" y="69" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15">✨ AI Resume &amp; Chat</text>
+
+    <!-- Item 2 -->
+    <rect x="16" y="90" width="198" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="26" y="113" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15">🎹 Air Piano &amp; Steering</text>
+
+    <!-- Item 3 -->
+    <rect x="16" y="134" width="198" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="26" y="157" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15">📈 Grade Prediction</text>
+
+    <!-- Item 4 -->
+    <rect x="16" y="178" width="198" height="36" rx="8" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="26" y="201" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15">🔐 QR &amp; Steganography</text>
+  </g>
+</svg>
