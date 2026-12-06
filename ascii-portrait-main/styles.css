@@ -1,0 +1,288 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  color: #e8e8e8;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+#wallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#actions {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+#pick,
+#camera,
+#download,
+#cam-cancel,
+#cam-flip {
+  font: inherit;
+  font-size: 13px;
+  color: #050505;
+  background: rgba(242, 242, 242, 0.92);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+#pick:hover,
+#pick:focus-visible,
+#camera:hover,
+#camera:focus-visible,
+#download:hover,
+#download:focus-visible { opacity: 1; background: #fff; }
+
+#pick[hidden],
+#camera[hidden],
+#download[hidden] { display: none; }
+
+#actions button:disabled { opacity: 0.25; cursor: progress; }
+body.busy { cursor: progress; }
+
+/* ---------- camera overlay ---------- */
+
+#cam {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+#cam[hidden] { display: none; }
+
+/* Fill the whole screen, cropping the edges like a phone camera app. */
+#cam-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror the selfie preview */
+}
+
+#cam-video[hidden] { display: none; }
+
+#cam.rear #cam-video { transform: none; }
+
+#cam-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100% - 32px));
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cam-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 48px 16px calc(28px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+}
+
+#cam-cancel,
+#cam-flip { opacity: 0.85; }
+
+#cam-cancel:hover,
+#cam-flip:hover { opacity: 1; }
+
+#cam-shoot {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 0 0 3px #000;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#cam-shoot:active { transform: scale(0.92); }
+#cam-shoot:disabled { opacity: 0.3; cursor: default; }
+
+/* ---------- download studio ---------- */
+
+#studio {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+#studio[hidden] { display: none; }
+
+.studio-card {
+  display: flex;
+  gap: 24px;
+  width: min(100%, 960px);
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #0d0d0d;
+}
+
+.studio-preview {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: repeating-conic-gradient(#151515 0% 25%, #111 0% 50%) 0 0 / 16px 16px;
+}
+
+#studio-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  border-radius: 6px;
+}
+
+.studio-controls {
+  position: relative;
+  flex: 0 0 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.studio-controls h2 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.studio-close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.studio-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+fieldset { border: 0; }
+
+legend {
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+
+.chips button:hover { border-color: rgba(255, 255, 255, 0.35); }
+
+.chips button[aria-pressed="true"] {
+  color: #050505;
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.studio-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.studio-actions button {
+  font: inherit;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #f2f2f2;
+  cursor: pointer;
+}
+
+.studio-actions button:hover { background: rgba(255, 255, 255, 0.08); }
+
+.studio-actions button.primary {
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+  color: #050505;
+  font-weight: 700;
+}
+
+.studio-actions button.primary:hover { background: #fff; }
+.studio-actions button[hidden] { display: none; }
+
+#studio-status {
+  min-height: 1.2em;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 720px) {
+  .studio-card { flex-direction: column; padding: 16px; gap: 16px; }
+  .studio-controls { flex-basis: auto; }
+  #studio-canvas { max-height: 50vh; }
+  #actions { width: calc(100% - 32px); justify-content: center; flex-wrap: wrap; }
+}

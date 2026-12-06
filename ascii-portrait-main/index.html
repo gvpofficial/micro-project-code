@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
+
+  <div id="actions">
+    <button id="pick" type="button">Choose photo</button>
+    <button id="camera" type="button">Take photo</button>
+    <button id="download" type="button" hidden>Download</button>
+  </div>
+
+  <div id="studio" role="dialog" aria-modal="true" aria-labelledby="studio-title" hidden>
+    <div class="studio-card">
+      <div class="studio-preview"><canvas id="studio-canvas"></canvas></div>
+      <div class="studio-controls">
+        <button id="studio-close" type="button" class="studio-close" aria-label="Close">&times;</button>
+        <h2 id="studio-title">Download</h2>
+        <fieldset>
+          <legend>Style</legend>
+          <div id="opt-style" class="chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Detail</legend>
+          <div id="opt-detail" class="chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Size</legend>
+          <div id="opt-size" class="chips"></div>
+        </fieldset>
+        <div class="studio-actions">
+          <button id="save-png" type="button" class="primary">Download PNG</button>
+          <button id="share" type="button" hidden>Share</button>
+          <button id="copy-text" type="button">Copy as text</button>
+        </div>
+        <p id="studio-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <input id="file" type="file" accept="image/*" hidden />
+  <!-- Fallback for browsers without getUserMedia: opens the phone camera directly. -->
+  <input id="capture" type="file" accept="image/*" capture="user" hidden />
+
+  <div id="cam" hidden>
+    <video id="cam-video" autoplay playsinline muted></video>
+    <p id="cam-error" hidden></p>
+    <div class="cam-controls">
+      <button id="cam-cancel" type="button">Cancel</button>
+      <button id="cam-shoot" type="button" aria-label="Take picture"></button>
+      <button id="cam-flip" type="button">Flip</button>
+    </div>
+  </div>
+
+  <script src="portrait-data.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>
